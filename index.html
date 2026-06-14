@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engineering Hub - Aerospace Week III</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #080000;
+  --deep: #110000;
+  --ash: #1a0a0a;
+  --blood: #8B0000;
+  --arterial: #CC0000;
+  --amber: #FF6B00;
+  --bone: #E8E0D0;
+  --gray: #6b5a5a;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--bone);
+  font-family: 'Courier New', Courier, monospace;
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--blood); }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px 60px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #3a0000 0%, var(--black) 65%);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--arterial), transparent);
+  animation: scan 4s linear infinite;
+  opacity: 0.6;
+  pointer-events: none;
+}
+@keyframes scan { to { top: 110%; } }
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.hero-badge {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--arterial);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-badge::before, .hero-badge::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--arterial);
+}
+
+.hero-week {
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: clamp(90px, 18vw, 200px);
+  line-height: 0.85;
+  color: var(--arterial);
+  position: relative;
+  letter-spacing: 2px;
+  text-shadow: 0 0 60px rgba(204,0,0,0.5);
+  animation: flicker 4s ease infinite;
+}
+@keyframes flicker {
+  0%,88%,100% { opacity:1; }
+  90% { opacity:0.5; }
+  92% { opacity:1; }
+  94% { opacity:0.3; }
+  96% { opacity:1; }
+}
+
+.drip-line {
+  display: block;
+  width: 3px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--arterial), transparent);
+  margin: 0 auto;
+  animation: drip 2.5s ease-in-out infinite;
+}
+@keyframes drip { 0%,100%{height:24px;opacity:0.7} 50%{height:44px;opacity:1} }
+
+.hero-title {
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: clamp(24px, 5vw, 64px);
+  letter-spacing: 6px;
+  color: var(--bone);
+  margin-top: 16px;
+  text-shadow: 0 0 40px rgba(204,0,0,0.4);
+}
+
+.hero-subtitle {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--gray);
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+
+.warning-bar {
+  margin-top: 48px;
+  background: var(--blood);
+  color: var(--bone);
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: 18px;
+  letter-spacing: 5px;
+  padding: 14px 48px;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  animation: warnflicker 3s ease infinite;
+}
+@keyframes warnflicker {
+  0%,90%,100%{opacity:1} 92%{opacity:0.5} 94%{opacity:1} 96%{opacity:0.3} 98%{opacity:1}
+}
+
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 52px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: 42px;
+  color: var(--arterial);
+  display: block;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.splatter {
+  position: absolute;
+  pointer-events: none;
+}
+
+.scroll-ind {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--gray);
+  text-transform: uppercase;
+}
+.scroll-ind::after {
+  content: '';
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--blood), transparent);
+  animation: dropanim 1.5s ease-in-out infinite;
+}
+@keyframes dropanim { 0%,100%{height:40px;opacity:1} 50%{height:20px;opacity:0.4} }
+
+/* ===== SECTION COMMON ===== */
+.container { max-width: 1100px; margin: 0 auto; }
+
+.section-eyebrow {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--arterial);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-eyebrow::before { content: '//'; color: var(--blood); }
+
+.section-title {
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: clamp(32px, 5vw, 68px);
+  letter-spacing: 3px;
+  color: var(--bone);
+  line-height: 1;
+  margin-bottom: 40px;
+}
+.section-title .accent { color: var(--arterial); }
+
+/* ===== BRIEFING ===== */
+.briefing {
+  position: relative;
+  background: var(--deep);
+  padding: 90px 24px;
+  border-top: 1px solid var(--blood);
+  border-bottom: 1px solid var(--blood);
+}
+
+.briefing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+@media (max-width: 700px) { .briefing-grid { grid-template-columns: 1fr; } }
+
+.briefing-text p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--gray);
+  margin-bottom: 20px;
+}
+.briefing-text p strong { color: var(--bone); }
+
+.core-rule {
+  border-left: 3px solid var(--arterial);
+  padding: 20px 24px;
+  background: rgba(139,0,0,0.08);
+  margin-top: 32px;
+}
+.core-rule p {
+  font-size: 14px;
+  color: var(--bone);
+  line-height: 1.8;
+}
+.core-rule strong { color: var(--arterial); }
+
+.mission-panel {
+  background: var(--ash);
+  border: 1px solid #2a0000;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.mission-panel::before {
+  content: 'CLASSIFIED';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: 64px;
+  color: rgba(139,0,0,0.06);
+  pointer-events: none;
+  white-space: nowrap;
+  letter-spacing: 8px;
+}
+
+.mission-label {
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--arterial);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.mission-heading {
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: var(--bone);
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #2a0000;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(139,0,0,0.15);
+}
+.mission-item:last-child { border-bottom: none; }
+.mission-item .bullet {
+  width: 6px;
+  height: 6px;
+  background: var(--arterial);
+  flex-shrink: 0;
+  margin-top: 6px;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+.mission-item span { font-size: 12px; line-height: 1.6; color: var(--gray); }
+.mission-item span strong { color: var(--bone); }
+
+/* ===== MISSION CHOICES ===== */
+.mission-choices {
+  background: var(--ash);
+  padding: 90px 24px;
+  border-top: 1px solid #1a0000;
+  border-bottom: 1px solid #1a0000;
+}
+.choices-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2px;
+  background: #1a0000;
+  margin-top: 48px;
+}
+.choice-card {
+  background: var(--black);
+  padding: 32px 24px;
+  text-align: center;
+  transition: background 0.25s, transform 0.2s;
+  position: relative;
+  cursor: pointer;
+}
+.choice-card:hover { background: var(--deep); transform: translateY(-2px); }
+.choice-num {
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: 48px;
+  color: rgba(139,0,0,0.2);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.choice-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+  display: block;
+  color: var(--arterial);
+  font-family: Impact, 'Arial Black', sans-serif;
+  letter-spacing: 2px;
+}
+.choice-name {
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--bone);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.choice-desc {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--gray);
+  line-height: 1.6;
+}
+
+/* ===== DELIVERABLES ===== */
+.deliverables {
+  background: var(--black);
+  padding: 90px 24px;
+  position: relative;
+}
+
+.crack-divider {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blood) 20%, var(--arterial) 50%, var(--blood) 80%, transparent);
+  margin: 0 0 80px;
+  position: relative;
+}
+.crack-divider::before, .crack-divider::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 20px;
+  background: var(--blood);
+  opacity: 0.5;
+}
+.crack-divider::before { left: 30%; transform: rotate(15deg); }
+.crack-divider::after  { right: 35%; transform: rotate(-20deg); }
+
+.deliverables-header { text-align: center; margin-bottom: 70px; }
+
+.pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--arterial);
+  border-radius: 50%;
+  animation: pulse 2s ease infinite;
+  margin-right: 8px;
+}
+@keyframes pulse {
+  0%,100%{box-shadow:0 0 0 0 rgba(204,0,0,0.5)}
+  50%{box-shadow:0 0 0 8px rgba(204,0,0,0)}
+}
+
+.del-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2px;
+  background: var(--blood);
+}
+
+.del-card {
+  background: var(--black);
+  padding: 44px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.del-card:hover { background: var(--deep); }
+
+.del-card::before {
+  content: '';
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 20px; height: 20px;
+  border-top: 2px solid var(--blood);
+  border-right: 2px solid var(--blood);
+  opacity: 0.5;
+}
+.del-card::after {
+  content: '';
+  position: absolute;
+  bottom: 14px; left: 14px;
+  width: 20px; height: 20px;
+  border-bottom: 2px solid var(--blood);
+  border-left: 2px solid var(--blood);
+  opacity: 0.5;
+}
+
+.del-number {
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: 80px;
+  line-height: 1;
+  color: rgba(139,0,0,0.12);
+  position: absolute;
+  top: 16px; right: 24px;
+  letter-spacing: -4px;
+  pointer-events: none;
+}
+
+.del-tag {
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--arterial);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.del-tag::before { content: ''; width: 24px; height: 1px; background: var(--arterial); }
+
+.del-title {
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: 26px;
+  letter-spacing: 2px;
+  color: var(--bone);
+  margin-bottom: 8px;
+  line-height: 1.1;
+}
+.del-weight {
+  font-size: 10px;
+  color: var(--arterial);
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+  padding: 4px 10px;
+  border: 1px solid var(--blood);
+  display: inline-block;
+}
+.del-body {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--gray);
+  margin-bottom: 24px;
+}
+.del-requirements { list-style: none; }
+.del-requirements li {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--gray);
+  padding: 5px 0 5px 18px;
+  border-bottom: 1px solid rgba(139,0,0,0.12);
+  position: relative;
+}
+.del-requirements li::before {
+  content: '>';
+  position: absolute;
+  left: 0;
+  color: var(--blood);
+  font-size: 10px;
+  top: 5px;
+}
+.del-requirements li:last-child { border-bottom: none; }
+
+.del-question {
+  margin-top: 24px;
+  padding: 16px 20px;
+  background: rgba(139,0,0,0.1);
+  border-left: 3px solid var(--arterial);
+}
+.del-question-label {
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: var(--arterial);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.del-question p {
+  font-size: 13px;
+  color: var(--bone);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.del-card.d1 { border-top: 3px solid var(--arterial); }
+.del-card.d2 { border-top: 3px solid var(--amber); }
+.del-card.d2 .del-tag,
+.del-card.d2 .del-weight,
+.del-card.d2 .del-question-label { color: var(--amber); }
+.del-card.d2 .del-tag::before { background: var(--amber); }
+.del-card.d2 .del-weight { border-color: var(--amber); }
+.del-card.d2 .del-question { border-left-color: var(--amber); }
+.del-card.d3 { border-top: 3px solid var(--gray); }
+.del-card.d3 .del-tag,
+.del-card.d3 .del-weight,
+.del-card.d3 .del-question-label { color: var(--bone); }
+.del-card.d3 .del-tag::before { background: var(--bone); }
+.del-card.d3 .del-weight { border-color: var(--gray); color: var(--bone); }
+.del-card.d3 .del-question { border-left-color: var(--bone); }
+
+/* ===== RUBRIC ===== */
+.rubric {
+  background: var(--deep);
+  padding: 90px 24px;
+  border-top: 1px solid var(--blood);
+}
+.rubric-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-top: 48px;
+}
+@media (max-width: 700px) { .rubric-grid { grid-template-columns: 1fr; } }
+
+.rubric-table { border-collapse: collapse; width: 100%; }
+.rubric-table th {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--arterial);
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--blood);
+  font-weight: normal;
+}
+.rubric-table td {
+  font-size: 12px;
+  color: var(--gray);
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(139,0,0,0.15);
+  vertical-align: top;
+}
+.rubric-table td:first-child { color: var(--bone); }
+.rubric-table .pts {
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: 20px;
+  color: var(--arterial);
+}
+.rubric-table .total-row td { border-top: 2px solid var(--blood); border-bottom: none; }
+.rubric-table .total-row .pts { color: var(--bone); }
+
+.passing-rules {
+  background: var(--ash);
+  border: 1px solid #2a0000;
+  padding: 32px;
+}
+.rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(139,0,0,0.15);
+}
+.rule-item:last-child { border-bottom: none; }
+.rule-icon {
+  color: var(--arterial);
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: 14px;
+  flex-shrink: 0;
+  width: 24px;
+  text-align: center;
+  margin-top: 1px;
+}
+.rule-text { font-size: 12px; line-height: 1.6; color: var(--gray); }
+.rule-text strong { color: var(--bone); }
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--black);
+  border-top: 1px solid var(--blood);
+  padding: 60px 24px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.footer-title {
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: clamp(24px, 4vw, 52px);
+  letter-spacing: 6px;
+  color: var(--bone);
+  margin-bottom: 16px;
+  text-shadow: 0 0 40px rgba(204,0,0,0.3);
+}
+.footer-sub {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+.footer-sig { width: 80px; height: 1px; background: var(--blood); margin: 0 auto 24px; }
+.footer-copy { font-size: 10px; color: rgba(107,90,90,0.5); letter-spacing: 2px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+
+  <svg class="hero-bg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    <!-- Rocket left -->
+    <g transform="translate(100,40) rotate(-8,60,280)">
+      <ellipse cx="60" cy="200" rx="28" ry="78" fill="#8B0000"/>
+      <polygon points="60,80 32,200 88,200" fill="#CC0000"/>
+      <rect x="32" y="255" width="10" height="36" rx="3" fill="#8B0000" transform="rotate(-15,37,273)"/>
+      <rect x="78" y="255" width="10" height="36" rx="3" fill="#8B0000" transform="rotate(15,83,273)"/>
+      <ellipse cx="60" cy="295" rx="22" ry="10" fill="#CC0000" opacity="0.7"/>
+      <ellipse cx="60" cy="303" rx="14" ry="7" fill="#FF6B00" opacity="0.9"/>
+      <ellipse cx="60" cy="310" rx="8" ry="4" fill="#FFB300"/>
+    </g>
+    <!-- Airship right -->
+    <g transform="translate(820,100)">
+      <ellipse cx="160" cy="75" rx="148" ry="52" fill="#8B0000"/>
+      <ellipse cx="160" cy="75" rx="80" ry="28" fill="#CC0000" opacity="0.3"/>
+      <rect x="95" y="120" width="130" height="28" rx="4" fill="#5a0000"/>
+      <line x1="105" y1="128" x2="105" y2="104" stroke="#CC0000" stroke-width="1.5"/>
+      <line x1="135" y1="128" x2="135" y2="102" stroke="#CC0000" stroke-width="1.5"/>
+      <line x1="165" y1="128" x2="165" y2="102" stroke="#CC0000" stroke-width="1.5"/>
+      <line x1="195" y1="128" x2="195" y2="102" stroke="#CC0000" stroke-width="1.5"/>
+      <line x1="215" y1="128" x2="215" y2="104" stroke="#CC0000" stroke-width="1.5"/>
+      <ellipse cx="16" cy="75" rx="16" ry="36" fill="#5a0000"/>
+      <ellipse cx="304" cy="75" rx="16" ry="36" fill="#5a0000"/>
+    </g>
+    <!-- Small rocket top-right -->
+    <g transform="translate(960,320) rotate(22)">
+      <ellipse cx="18" cy="55" rx="9" ry="26" fill="#CC0000"/>
+      <polygon points="18,24 8,55 28,55" fill="#FF1A1A"/>
+      <ellipse cx="18" cy="82" rx="7" ry="4" fill="#FF6B00"/>
+      <ellipse cx="18" cy="87" rx="4" ry="2" fill="#FFB300"/>
+    </g>
+    <!-- Explosion puffs -->
+    <circle cx="200" cy="780" r="55" fill="#8B0000" opacity="0.3"/>
+    <circle cx="170" cy="770" r="35" fill="#CC0000" opacity="0.2"/>
+    <circle cx="235" cy="775" r="30" fill="#FF6B00" opacity="0.12"/>
+    <circle cx="1010" cy="790" r="70" fill="#8B0000" opacity="0.2"/>
+    <circle cx="1050" cy="778" r="44" fill="#CC0000" opacity="0.14"/>
+    <!-- Blood splatter top-left -->
+    <circle cx="38" cy="38" r="26" fill="#8B0000" opacity="0.22"/>
+    <ellipse cx="88" cy="28" rx="20" ry="7" fill="#8B0000" opacity="0.16" transform="rotate(-20,88,28)"/>
+    <circle cx="18" cy="98" r="12" fill="#CC0000" opacity="0.1"/>
+    <circle cx="60" cy="136" r="7" fill="#8B0000" opacity="0.1"/>
+    <!-- Blood splatter bottom-right -->
+    <circle cx="1162" cy="762" r="32" fill="#8B0000" opacity="0.18"/>
+    <ellipse cx="1110" cy="782" rx="24" ry="9" fill="#CC0000" opacity="0.13" transform="rotate(10,1110,782)"/>
+    <circle cx="1180" cy="690" r="16" fill="#8B0000" opacity="0.1"/>
+  </svg>
+
+  <div class="hero-badge">Engineering Hub &mdash; Aerospace Division</div>
+  <div class="hero-week">III</div>
+  <span class="drip-line"></span>
+  <div class="hero-title">AERODYNAMIC DESIGN REVIEW</div>
+  <div class="hero-subtitle">Every wing is a compromise. Every design decision has a cost.</div>
+
+  <div class="warning-bar">[ WARNING ] &nbsp; THREAT LEVEL: MAXIMUM &nbsp; [ WARNING ]</div>
+
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">$10B</span><div class="stat-label">Budget</div></div>
+    <div class="stat"><span class="stat-num">100</span><div class="stat-label">Points Total</div></div>
+    <div class="stat"><span class="stat-num">70</span><div class="stat-label">Min Pass</div></div>
+    <div class="stat"><span class="stat-num">5</span><div class="stat-label">Simulations</div></div>
+  </div>
+
+  <div class="scroll-ind">Scroll down</div>
+</section>
+
+<!-- BRIEFING -->
+<section class="briefing">
+  <div class="container">
+    <div class="section-eyebrow">Mission Briefing</div>
+    <div class="section-title">THE REAL PROBLEM<br>OF <span class="accent">FLIGHT</span></div>
+    <div class="briefing-grid">
+      <div class="briefing-text">
+        <p>Most beginners believe aircraft fly because of <strong>lift</strong>. That is incomplete.</p>
+        <p>Aircraft fly because engineers <strong>balance competing requirements</strong> that want to destroy each other. Lift fights drag. Speed fights range. Maneuverability fights structural limits. Every gain on one front means bleeding out on another.</p>
+        <p>Improving one factor <strong>usually damages another</strong>. This week forces you to decide which damage you can live with &mdash; and justify every scar.</p>
+        <div class="core-rule">
+          <p>This week is not about collecting information. It is about proving you can <strong>think like an engineer.</strong><br><br>
+          A weak submission <strong>describes</strong> aircraft.<br>
+          A strong submission explains <strong>why the aircraft had to be designed that way.</strong></p>
+        </div>
+      </div>
+      <div>
+        <div class="mission-panel">
+          <div class="mission-label">// Core Concepts Required</div>
+          <div class="mission-heading">ENGINEERING ARSENAL</div>
+          <div class="mission-item"><div class="bullet"></div><span><strong>Lift</strong> &mdash; Pressure distribution, angle of attack, flow turning, stall mechanics</span></div>
+          <div class="mission-item"><div class="bullet"></div><span><strong>Drag</strong> &mdash; Parasite, skin friction, form, interference, induced, wave</span></div>
+          <div class="mission-item"><div class="bullet"></div><span><strong>Wing Design</strong> &mdash; Aspect ratio, sweep angle, taper ratio, delta wings, high-lift devices</span></div>
+          <div class="mission-item"><div class="bullet"></div><span><strong>Stability</strong> &mdash; Static, dynamic, relaxed stability, fly-by-wire, CG vs CP</span></div>
+          <div class="mission-item"><div class="bullet"></div><span><strong>Simulation</strong> &mdash; NASA FoilSim &middot; minimum 5 test runs required</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION CHOICES -->
+<section class="mission-choices">
+  <div class="container">
+    <div class="section-eyebrow">Your Directive</div>
+    <div class="section-title">CHOOSE YOUR <span class="accent">WAR</span></div>
+    <p style="font-size:12px;color:var(--gray);max-width:600px;line-height:1.8;">
+      You are part of a fictional aerospace company. Budget: <strong style="color:var(--bone)">$10 Billion</strong>.
+      You develop <strong style="color:var(--arterial)">one aircraft only</strong>. Choose your mission and design the aerodynamic concept. Then defend every decision under fire.
+    </p>
+    <div class="choices-grid">
+      <div class="choice-card">
+        <div class="choice-num">01</div>
+        <span class="choice-icon">[ MACH ]</span>
+        <div class="choice-name">Mach 3 Passenger</div>
+        <div class="choice-desc">Civilian supersonic transport &mdash; speed vs economy kills everything</div>
+      </div>
+      <div class="choice-card">
+        <div class="choice-num">02</div>
+        <span class="choice-icon">[ ISR ]</span>
+        <div class="choice-name">Long-Endurance Surveillance</div>
+        <div class="choice-desc">Days aloft, invisible payload, extreme aspect ratio tradeoffs</div>
+      </div>
+      <div class="choice-card">
+        <div class="choice-num">03</div>
+        <span class="choice-icon">[ FIGHTER ]</span>
+        <div class="choice-name">Air Superiority Fighter</div>
+        <div class="choice-desc">Agility is god. Relaxed stability. Fly-by-wire or death.</div>
+      </div>
+      <div class="choice-card">
+        <div class="choice-num">04</div>
+        <span class="choice-icon">[ BOMBER ]</span>
+        <div class="choice-name">Strategic Bomber</div>
+        <div class="choice-desc">Penetrate. Survive. Deliver. Range and stealth at war.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERABLES -->
+<section class="deliverables">
+  <div class="container">
+    <div class="deliverables-header">
+      <div class="section-eyebrow" style="justify-content:center">
+        <span class="pulse-dot"></span>Active Assignments
+      </div>
+      <div class="section-title">YOUR <span class="accent">ORDERS</span></div>
+      <p style="font-size:11px;color:var(--gray);letter-spacing:2px;text-transform:uppercase">
+        Three deliverables. No excuses. No survivors.
+      </p>
+    </div>
+
+    <div class="crack-divider"></div>
+
+    <div class="del-grid">
+
+      <!-- D1 -->
+      <div class="del-card d1">
+        <div class="del-number">01</div>
+        <div class="del-tag">Deliverable One</div>
+        <div class="del-title">AIRCRAFT DESIGN PROPOSAL</div>
+        <div class="del-weight">35 POINTS &mdash; 3 TO 5 PAGES</div>
+        <div class="del-body">Design the aerodynamic concept for your mission aircraft. Every number, every angle, every surface choice must be justified by engineering logic &mdash; not preference.</div>
+        <ul class="del-requirements">
+          <li>Mission objective and target specs (speed, range, altitude)</li>
+          <li>Wing type selection with reasoning</li>
+          <li>Aspect ratio choice and tradeoff analysis</li>
+          <li>Sweep angle decision and high-speed implications</li>
+          <li>Stability strategy &mdash; relaxed or conventional</li>
+          <li>Main drag sources identified and ranked</li>
+          <li>Major aerodynamic compromises stated clearly</li>
+        </ul>
+        <div class="del-question">
+          <div class="del-question-label">// Critical Question</div>
+          <p>What are you sacrificing &mdash; and why is that sacrifice acceptable?</p>
+        </div>
+      </div>
+
+      <!-- D2 -->
+      <div class="del-card d2">
+        <div class="del-number">02</div>
+        <div class="del-tag">Deliverable Two</div>
+        <div class="del-title">SIMULATION RESEARCH REPORT</div>
+        <div class="del-weight">25 POINTS &mdash; NASA FOILSIM</div>
+        <div class="del-body">Run the tests. Capture the data. Draw real conclusions. Screenshots are evidence, not decoration. Graphs are arguments, not art.</div>
+        <ul class="del-requirements">
+          <li>Minimum 5 simulation runs &mdash; no exceptions</li>
+          <li>Screenshots of every simulation setup</li>
+          <li>Formatted data table with variables tested</li>
+          <li>Graphs showing relationships and trends</li>
+          <li>Variables: angle of attack, airspeed, wing shape, camber, thickness</li>
+          <li>Analysis: explain WHY it happened, not just what happened</li>
+          <li>Final engineering conclusion supported by data</li>
+        </ul>
+        <div class="del-question">
+          <div class="del-question-label">// Critical Warning</div>
+          <p>Do not only say what happened. Explain why it happened. Descriptive reports fail.</p>
+        </div>
+      </div>
+
+      <!-- D3 -->
+      <div class="del-card d3">
+        <div class="del-number">03</div>
+        <div class="del-tag">Deliverable Three</div>
+        <div class="del-title">FAILURE ANALYSIS</div>
+        <div class="del-weight">20 POINTS &mdash; 800 TO 1200 WORDS</div>
+        <div class="del-body">Pick one aerospace program that failed, retired, or hit a wall. Understand it completely. Then explain what actually killed it &mdash; with engineering precision.</div>
+        <ul class="del-requirements">
+          <li>Choose: Concorde / X-15 / SR-71 / Space Shuttle / approved case</li>
+          <li>Original mission objective &mdash; what were they trying to accomplish?</li>
+          <li>Engineering strengths &mdash; what did they get right?</li>
+          <li>Engineering weaknesses &mdash; where did physics fight back?</li>
+          <li>Economic or operational limitations</li>
+          <li>Final definitive cause of failure, retirement, or limitation</li>
+        </ul>
+        <div class="del-question">
+          <div class="del-question-label">// Critical Question</div>
+          <p>Was the design technically weak, economically unsustainable, or simply ahead of its time?</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RUBRIC -->
+<section class="rubric">
+  <div class="container">
+    <div class="section-eyebrow">Evaluation Protocol</div>
+    <div class="section-title">SCORING <span class="accent">INTEL</span></div>
+    <div class="rubric-grid">
+      <div>
+        <table class="rubric-table">
+          <thead>
+            <tr>
+              <th>Deliverable</th>
+              <th>Points</th>
+              <th>What We Want</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Design Proposal</td>
+              <td><span class="pts">35</span></td>
+              <td>Engineering reasoning, realistic tradeoffs, aerodynamic logic</td>
+            </tr>
+            <tr>
+              <td>Simulation Report</td>
+              <td><span class="pts">25</span></td>
+              <td>Real testing, clean data, graphs, conclusions from evidence</td>
+            </tr>
+            <tr>
+              <td>Failure Analysis</td>
+              <td><span class="pts">20</span></td>
+              <td>Deep thinking beyond surface-level history</td>
+            </tr>
+            <tr>
+              <td>Peer Review</td>
+              <td><span class="pts">10</span></td>
+              <td>Honest technical criticism &mdash; not compliments</td>
+            </tr>
+            <tr>
+              <td>Oral Defense</td>
+              <td><span class="pts">10</span></td>
+              <td>Explain and defend without hiding behind AI</td>
+            </tr>
+            <tr class="total-row">
+              <td><strong>TOTAL</strong></td>
+              <td><span class="pts">100</span></td>
+              <td>Minimum 70 to pass. 90+ for elite qualification.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="passing-rules">
+        <div class="mission-label" style="margin-bottom:20px">// Rules of Engagement</div>
+        <div class="rule-item">
+          <div class="rule-icon">X</div>
+          <div class="rule-text"><strong>Minimum passing score: 70/100.</strong> Below this is a combat failure.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-icon">*</div>
+          <div class="rule-text"><strong>Elite qualification: 90+/100.</strong> Unlocks advanced track.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-icon">!</div>
+          <div class="rule-text"><strong>Oral defense is mandatory.</strong> No exceptions. No substitutions.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-icon">!</div>
+          <div class="rule-text"><strong>Missing simulation evidence</strong> causes automatic score penalty.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-icon">!</div>
+          <div class="rule-text"><strong>AI copy-paste without understanding</strong> may result in full failure of the week.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-icon">!</div>
+          <div class="rule-text"><strong>Late submissions</strong> receive grade penalties. No exceptions.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <svg style="position:absolute;left:50%;top:10px;transform:translateX(-50%);width:500px;height:160px;opacity:0.03;pointer-events:none" viewBox="0 0 500 160">
+    <ellipse cx="250" cy="70" rx="240" ry="62" fill="#8B0000"/>
+    <rect x="130" y="122" width="240" height="28" rx="5" fill="#5a0000"/>
+    <ellipse cx="8" cy="70" rx="18" ry="44" fill="#5a0000"/>
+    <ellipse cx="492" cy="70" rx="18" ry="44" fill="#5a0000"/>
+  </svg>
+  <div class="footer-title">OBSERVE. ANALYZE. DEFEND.</div>
+  <div class="footer-sub">This week separates spectators from builders</div>
+  <div class="footer-sig"></div>
+  <div class="footer-copy">ENGINEERING HUB &nbsp;&middot;&nbsp; AEROSPACE PHASE I &nbsp;&middot;&nbsp; WEEK III &nbsp;&middot;&nbsp; AERODYNAMIC DESIGN REVIEW</div>
+</footer>
+
+<script>
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+var cards = document.querySelectorAll('.del-card, .choice-card, .mission-panel, .passing-rules');
+cards.forEach(function(el) {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
